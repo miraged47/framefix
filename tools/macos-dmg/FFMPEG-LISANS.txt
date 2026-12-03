@@ -1,0 +1,4 @@
+Bu paket, FFmpeg 7.1'in (https://ffmpeg.org) derlenmiş bir kopyasını içerir
+(Contents/Resources/bin/ffmpeg). FFmpeg; GPL v2+ lisansıyla ve libx264/libx265
+desteğiyle derlenmiştir. Derleme imageio-ffmpeg projesinden alınmıştır
+(https://github.com/imageio/imageio-ffmpeg). Kaynak kodu https://ffmpeg.org adresindedir.

@@ -1,0 +1,53 @@
+[package]
+name = "framefix"
+version = "1.7.0"
+edition = "2021"
+description = "AI videolarındaki çift kare ve kare atlama sorunlarını tespit edip düzelten macOS uygulaması"
+default-run = "framefix"
+license = "Proprietary"
+
+[features]
+default = ["gui"]
+gui = ["dep:eframe", "dep:rfd"]
+
+[dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rayon = "1"
+png = "0.18"
+matrixmultiply = "0.3"
+clap = { version = "4", features = ["derive"] }
+# Şirket Google hesabıyla giriş (HTTPS: rustls + gömülü kök sertifikalar)
+ureq = { version = "2", default-features = false, features = ["tls"] }
+sha2 = "0.10"
+base64 = "0.22"
+getrandom = "0.3"
+eframe = { version = "0.37", optional = true }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+rfd = { version = "0.17", optional = true }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+rfd = { version = "0.17", optional = true, default-features = false, features = ["xdg-portal", "pollster"] }
+
+[[bin]]
+name = "framefix"
+path = "src/main.rs"
+required-features = ["gui"]
+
+[[bin]]
+name = "framefix-cli"
+path = "src/bin/framefix-cli.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+
+# Optik akış kodu debug modda çok yavaş kalmasın
+[profile.dev]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 2

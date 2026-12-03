@@ -1,0 +1,102 @@
+﻿FrameFix — Kurulum
+==================
+
+1) FrameFix.app'i yandaki "Applications" (Uygulamalar) klasörünün üzerine sürükleyin.
+
+2) Terminal'i açın (⌘ + Boşluk → "Terminal" yazın → Enter), aşağıdaki satırı
+   yapıştırıp Enter'a basın:
+
+       xattr -cr /Applications/FrameFix.app
+
+   Uygulama Apple'ın ücretli geliştirici imzasıyla imzalı olmadığı için macOS
+   internetten indirilen bu uygulamayı ilk açılışta engeller. Bu satır o engeli
+   yalnızca FrameFix için kaldırır.
+
+3) FrameFix'i Uygulamalar klasöründen, Launchpad'den ya da Spotlight'tan açın.
+
+4) "Google ile giriş yap"a basın ve tarayıcıda açılan sayfada şirket Google
+   hesabınızı seçin. FrameFix yalnızca şirket hesaplarıyla açılır. Giriş bir kez
+   yapılır; sağ üstteki hesap adından çıkış yapabilirsiniz.
+
+
+Terminal kullanmak istemezseniz
+-------------------------------
+FrameFix'i bir kez açmayı deneyin. "Açılamadı" uyarısı çıkınca "Bitti"ye basın.
+Sonra Sistem Ayarları → Gizlilik ve Güvenlik sayfasının en altındaki
+"Yine de Aç" düğmesine basıp parolanızı girin.
+
+
+1.7
+---
+- Uygulama içi güncelleme: yeni bir sürüm çıkınca sağ üstte yeşil "Yeni sürüm"
+  düğmesi görünür. Notları okuyup "Şimdi güncelle"ye basın; FrameFix yeni sürümü
+  indirir, doğrular, kurar ve kendiliğinden yeniden açılır. DMG'yi yeniden indirip
+  kurmanız gerekmez. Elle bakmak için: sağ üstteki hesap adı → "Güncellemeleri
+  denetle".
+- Uygulama açıkken oturum saatte bir denetlenir. Şirket hesabı kapatılırsa ya da
+  izni kaldırılırsa FrameFix, süren analiz ya da kayıt bittikten sonra kilitlenir.
+
+
+1.6
+---
+- Şirket Google hesabıyla giriş: uygulama yalnızca şirket hesaplarıyla açılır.
+  Hesap kapatılırsa ya da izni kaldırılırsa bir sonraki açılışta kilitlenir.
+  İnternet yoksa son doğrulamadan sonra 7 gün açılmaya devam eder.
+
+
+1.5.2
+-----
+- Renk bilgisi etiketli videolarda (ör. DaVinci Resolve'dan BT.709 olarak çıkan
+  MOV'lar) eklenen ve yeniden kodlanan kareler kaynaktan ~2 seviye koyu çıkıyordu;
+  kopyalanan karelerle yan yana gelince titreme (flicker) görünüyordu. Neden:
+  uygulamanın içindeki ffmpeg 7.1, renk bilgisi verilmemiş ham kareleri kendiliğinden
+  "dönüştürüyordu". Ham karelere artık kaynağın renk bilgisi veriliyor; yeni kareler
+  kaynakla aynı parlaklıkta.
+
+
+1.5.1
+-----
+- Bazı MOV dosyalarında kayıt "Video beklenenden kısa: 162 kare okundu, 163
+  gerekiyordu" hatasıyla duruyordu. Neden: dosyada görünür alanı 1 satır küçük
+  gösteren bir "temiz alan" (clap) etiketi var; uygulamanın içindeki ffmpeg 7.1
+  bu etikete göre kareleri 2 satır kırpıyordu. Kareler artık videonun gerçek
+  boyutunda okunuyor.
+
+
+1.5 ile gelenler
+----------------
+- "Süreyi koru" (varsayılan açık): çıktı kaynakla aynı sayıda kare olur; süre,
+  zaman kodu ve ses birebir aynı kalır, dudak senkronu bozulmaz. Çift kare ile
+  yakındaki kare atlaması birbirini dengeler; dengelenemeyen hata çevresindeki
+  kısa bir bölgeye yayılır.
+- Her 4 karede bir kare eksik olan Seedance klipleri (düzenli eksik kare deseni)
+  artık tanınıyor: kopya kareler atılmak yerine ara kareyle değiştiriliyor.
+- Yeniden kodlanan çıktılarda (ProRes, H.264, HEVC) kaynağın zaman kodu korunuyor.
+
+
+1.4 ile gelenler
+----------------
+- Birden çok videoyu (ya da bir klasörü) birlikte ekleyip alttaki "Kaynaklar"
+  şeridinden tek tek inceleyebilir ya da yalnızca hassasiyeti seçip
+  "Tümünü dışa aktar" ile hepsini otomatik kaydedebilirsiniz.
+- Yeni varsayılan çıktı "Kayıpsız": dokunulmayan kareler kaynakla bit-bit aynı
+  kalır, yalnızca eklenen kareler yenidir (MP4/MOV içinde H.264, HEVC, ProRes).
+- "Ses senkronu" (varsayılan açık): kare atılıp eklendiğinde ses de pitch'i
+  değişmeden aynı miktarda kısaltılıp uzatılır, dudak senkronu korunur.
+- Rapor dosyaları artık isteğe bağlı ("Rapor" kutusu); toplu kayıtta tek rapor.
+
+
+Bilmeniz gerekenler
+-------------------
+- ffmpeg ve ara kare için yapay zekâ modeli (RIFE 4.26) uygulamanın içinde gelir;
+  ayrıca bir şey kurmanız gerekmez. (Homebrew ile kurulu bir ffmpeg varsa ve gömülü
+  olan çalışmazsa onu kullanır.)
+- Gereksinim: macOS 12 Monterey veya üstü. Apple Silicon (M1–M4) ve Intel
+  Mac'lerde çalışır.
+- Yeni sürümler uygulamanın içinden gelir (bkz. 1.7). Güncelleme için FrameFix'in
+  Uygulamalar klasöründe olması ve Mac'te yönetici hesabıyla oturum açmış olmanız
+  gerekir; değilse güncelleme penceresi indirilen dosyayı gösterir, elle kurarsınız.
+- Ayarlar ~/Library/Application Support/FrameFix klasöründe tutulur.
+- Bir sorun olursa hata kaydı ~/.framefix-crash.log dosyasına yazılır.
+- Komut satırı aracı:
+      /Applications/FrameFix.app/Contents/MacOS/framefix-cli --help

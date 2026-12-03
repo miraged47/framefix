@@ -1,0 +1,11 @@
+/target/
+/dist/
+/tools/macos-dmg/mkdmg/target/
+# Google giriş kimliği (derlemede verilir, repoya girmez)
+/tools/macos-dmg/auth.env
+# Test videoları ve çıktılar repoya girmesin
+*.mp4
+*.mov
+*.mxf
+*.dmg
+.DS_Store

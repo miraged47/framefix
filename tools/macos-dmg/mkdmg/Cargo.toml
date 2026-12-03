@@ -1,0 +1,13 @@
+[package]
+name = "mkdmg"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+apple-dmg = "0.5"
+fatfs = "0.3.6"
+fscommon = "0.1.1"
+md5 = "0.7"
+anyhow = "1"
+sha2 = "0.10"
+udif = "0.4"
